@@ -175,9 +175,9 @@ def invoke_bazaar_card(
         return {"ok": False, "card_id": card_id, "error": "missing_bazaar_buyer_key"}
     url = f"{BAZAAR_STORE_URL.rstrip('/')}/use/{urllib.parse.quote(card_id)}"
     payload = {
-        "inputs": dict(inputs),
+        "input": dict(inputs),
         "idem_key": idem_key,
-        "max_price_micros": int(max_price_micros),
+        "max_cost_micros": int(max_price_micros),
     }
     resp = http_fetch_json(
         url,

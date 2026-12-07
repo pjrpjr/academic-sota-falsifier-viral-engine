@@ -35,7 +35,7 @@ def probe_s225_ai_visibility_baseline(
     competitors: Sequence[str] = ("evalplus.github.io", "swebench.com"),
 ) -> Dict[str, Any]:
     """Invoke live Causal Bazaar PD-014 (`ai_visibility_citation_gap_molecule`) to measure S2-25 citation share."""
-    idem = f"s225_pd014_{canonical_sha256({'d': domain, 'q': list(queries)})[:14]}_{int(time.time() // 3600)}"
+    idem = f"s225_v2_pd014_{canonical_sha256({'d': domain, 'q': list(queries)})[:14]}_{int(time.time() // 3600)}"
     res = invoke_bazaar_card(
         "ai_visibility_citation_gap_molecule",
         {
@@ -47,14 +47,28 @@ def probe_s225_ai_visibility_baseline(
         max_price_micros=12000,
     )
     out = res.get("output") if isinstance(res.get("output"), dict) else res
+    ai_read = out.get("ai_readiness") if isinstance(out, dict) and isinstance(out.get("ai_readiness"), dict) else {}
+    gap = out.get("citation_gap_summary") if isinstance(out, dict) and isinstance(out.get("citation_gap_summary"), dict) else {}
     return {
         "ok": res.get("outcome") == "ok" and isinstance(out, dict) and bool(out.get("ok")),
         "card_id": "ai_visibility_citation_gap_molecule",
         "run_id": res.get("run_id"),
         "domain": domain,
-        "readiness_score": out.get("readiness_score") if isinstance(out, dict) else None,
-        "citation_share_pct": out.get("citation_share_pct") if isinstance(out, dict) else None,
-        "llms_txt_status": out.get("llms_txt_status") if isinstance(out, dict) else None,
+        "readiness_score": (
+            out.get("readiness_score")
+            if isinstance(out, dict) and out.get("readiness_score") is not None
+            else ai_read.get("readiness_score")
+        ),
+        "citation_share_pct": (
+            out.get("citation_share_pct")
+            if isinstance(out, dict) and out.get("citation_share_pct") is not None
+            else gap.get("target_citation_share_pct")
+        ),
+        "llms_txt_status": (
+            out.get("llms_txt_status")
+            if isinstance(out, dict) and out.get("llms_txt_status") is not None
+            else ai_read.get("llms_txt_status")
+        ),
         "raw": res,
     }
 

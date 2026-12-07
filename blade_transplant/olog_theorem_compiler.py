@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import sysconfig
@@ -316,10 +317,30 @@ def compile_cpython_extension(
     c_path = build_dir / f"{module_name}.c"
     ext_suffix = sysconfig.get_config_var("EXT_SUFFIX") or ".so"
     so_path = build_dir / f"{module_name}{ext_suffix}"
+    src_hash_path = build_dir / f"{module_name}.src.sha256"
+    src_sha256 = hashlib.sha256(c_source.encode("utf-8")).hexdigest()
     include_dir = sysconfig.get_path("include")
     cc = os.environ.get("CC") or ("clang" if platform.system() == "Darwin" else "gcc")
 
     c_path.write_text(c_source, encoding="utf-8")
+
+    # Reuse matching prebuilt native binary (e.g. Daytona-compiled Linux x86_64 .so deployed to gcc-less runtime)
+    if so_path.is_file() and (
+        (src_hash_path.is_file() and src_hash_path.read_text(encoding="utf-8").strip() == src_sha256)
+        or (shutil.which(cc) is None)
+    ):
+        return {
+            "ok": True,
+            "reused_prebuilt": True,
+            "module_name": module_name,
+            "cc": "prebuilt_native_so",
+            "c_path": str(c_path),
+            "so_path": str(so_path),
+            "so_sha256": hashlib.sha256(so_path.read_bytes()).hexdigest(),
+            "compile_ms": 0.0,
+            "stderr": "",
+        }
+
     cmd = [cc, "-O3", "-std=c99", "-shared", "-fPIC", f"-I{include_dir}", str(c_path), "-o", str(so_path)]
     if platform.system() == "Darwin":
         cmd.extend(["-undefined", "dynamic_lookup"])
@@ -341,8 +362,11 @@ def compile_cpython_extension(
             "stderr": f"compiler_not_found:{exc}",
         }
     elapsed_ms = round((time.monotonic() - t0) * 1000.0, 2)
+    ok_build = proc.returncode == 0 and so_path.is_file()
+    if ok_build:
+        src_hash_path.write_text(src_sha256, encoding="utf-8")
     return {
-        "ok": proc.returncode == 0 and so_path.is_file(),
+        "ok": ok_build,
         "module_name": module_name,
         "cc": cc,
         "c_path": str(c_path),
