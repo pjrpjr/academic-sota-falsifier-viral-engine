@@ -327,7 +327,19 @@ def compile_cpython_extension(
         cmd.append("-lm")
 
     t0 = time.monotonic()
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    except FileNotFoundError as exc:
+        return {
+            "ok": False,
+            "module_name": module_name,
+            "cc": cc,
+            "c_path": str(c_path),
+            "so_path": str(so_path),
+            "so_sha256": "",
+            "compile_ms": round((time.monotonic() - t0) * 1000.0, 2),
+            "stderr": f"compiler_not_found:{exc}",
+        }
     elapsed_ms = round((time.monotonic() - t0) * 1000.0, 2)
     return {
         "ok": proc.returncode == 0 and so_path.is_file(),

@@ -353,10 +353,13 @@ def execute_strike_3_same_vertical_double_tap(
     tsa_seal = seal_digest_rfc3161(bundle["bundle_sha256"])
 
     # Tap 2: Compile same-vertical 10x+ C99 drop-in replacement (`sota_eval_guard_c`) on REAL cloned eval corpus
-    replacement = build_and_verify_same_vertical_eval_guard(
-        WORKSPACE_ROOT / "blade_transplant" / "_build_public",
-        real_code_corpus,
-    )
+    try:
+        replacement = build_and_verify_same_vertical_eval_guard(
+            WORKSPACE_ROOT / "blade_transplant" / "_build_public",
+            real_code_corpus,
+        )
+    except Exception as exc:
+        replacement = {"ok": False, "error": str(exc), "measured_speedup_x": None, "functor_commutativity": {"ok": False}}
 
     portal = render_tg008_truth_leaderboard_portal(
         PUBLIC_DOCS_DIR,
@@ -406,7 +409,10 @@ def execute_strike_3_same_vertical_double_tap(
 
 def execute_strike_4_private_fleet_alpha() -> Dict[str, Any]:
     """Blade 4: Compile & benchmark all 3 Tier-A private C99 kernels directly on live sibling hotspots."""
-    return benchmark_all_3_sibling_hotspots()
+    try:
+        return benchmark_all_3_sibling_hotspots()
+    except Exception as exc:
+        return {"ok": False, "error": f"local_c99_or_sibling_unavailable_on_host:{exc}"}
 
 
 def run_hunt_cycle(
