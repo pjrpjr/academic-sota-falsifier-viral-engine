@@ -1,0 +1,28 @@
+{
+  "schema_version": "sovereign-card-state/1.0",
+  "card_id": "academic-sota-falsifier-viral-engine",
+  "updated_at_utc": "2026-12-07T23:16:30Z",
+  "status": "FORGING",
+  "repo_url": "https://github.com/pjrpjr/academic-sota-falsifier-viral-engine",
+  "public_portal_url": "https://pjrpjr.github.io/academic-sota-falsifier-viral-engine/",
+  "upstream_prs": [
+    "https://github.com/evalplus/evalplus/pull/350"
+  ],
+  "byproduct_bazaar_card": "blood_ev_metamorphic_verifier_v1",
+  "used_cards": [
+    "multi_tsa_rfc3161_failover_molecule",
+    "ai_visibility_citation_gap_molecule",
+    "nih_nsf_federal_grant_resolver_quark"
+  ],
+  "hard_gates": [
+    "G-05",
+    "G-40",
+    "G-06",
+    "G-38",
+    "G-45",
+    "G-46"
+  ],
+  "stranger_cash_usd": 0.0,
+  "daytona_linux_verified": true,
+  "racknerd_daemon_target": "racknerd:/root/ainaive-work/blood-ev-falsifier (tmux:blood_ev_hunter)"
+}

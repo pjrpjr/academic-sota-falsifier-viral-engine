@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metamorphic Eval Truth Leaderboard | AI Code &amp; Agent Eval / Inference Stack</title>
+<style>
+:root{--bg:#FBFBF8;--card:#F3F3EF;--fg:#10110F;--accent:#118453;--muted:#52544F;--border:#DFDFD8;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,sans-serif;}
+main{max-width:960px;margin:0 auto;padding:40px 20px 64px;}
+h1{font-size:28px;letter-spacing:-0.02em;margin:0 0 8px;}
+.lead{color:var(--muted);margin:0 0 24px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0 28px;}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.stat .k{font-size:12px;text-transform:uppercase;color:var(--muted);letter-spacing:0.04em;}
+.stat .v{font-size:24px;font-weight:700;color:var(--accent);margin-top:4px;}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:top;}
+th{background:var(--card);font-weight:600;color:var(--muted);}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--card);padding:2px 5px;border-radius:4px;}
+a{color:var(--accent);text-decoration:none;}a:hover{text-decoration:underline;}
+.cta{margin-top:26px;padding:16px 18px;background:var(--card);border-left:4px solid var(--accent);border-radius:6px;}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Metamorphic Z3 Eval Integrity Leaderboard (AI Code & Agent Eval / Inference Stack)", "url": "https://github.com/pjrpjr/academic-sota-falsifier-viral-engine", "license": "https://opensource.org/licenses/MIT", "dateModified": "2026-12-07T23:15:07Z"}</script>
+</head>
+<body>
+<main>
+<h1>Metamorphic Z3 Eval Integrity Leaderboard</h1>
+<p class="lead">Deterministic AST + symbolic Z3 (<code>z3.Int</code> / <code>z3.Real</code> / <code>z3.BitVec</code>) audit of public AI Code &amp; Agent Eval / Inference Stack harnesses, paired with a compiled C99 contamination &amp; semantic-dedup replacement kernel.</p>
+<div class="grid">
+  <div class="stat"><div class="k">Target Vertical</div><div class="v">AI Code &amp; Agent Eval / Inference Stack</div></div>
+  <div class="stat"><div class="k">C99 Kernel Speedup</div><div class="v">5.9x</div></div>
+  <div class="stat"><div class="k">Olog Functor Proof</div><div class="v">VERIFIED</div></div>
+  <div class="stat"><div class="k">Bit-Exact C99 vs Python</div><div class="v">0.07065s vs 0.416848s</div></div>
+</div>
+<h2>Live Eval-Harness Integrity Audit</h2>
+<table>
+<thead><tr><th>Target Harness</th><th>Files</th><th>Integrity Findings</th><th>Defect Breakdown</th><th>SHA-256</th></tr></thead>
+<tbody><tr><td><a href="https://github.com/openai/human-eval">openai/human-eval</a></td><td>6</td><td><strong>1</strong></td><td><code>UNSANDBOXED_EXEC_IN_HARNESS:1</code></td><td><code>be1cf67c8a32709f</code></td></tr><tr><td><a href="https://github.com/evalplus/evalplus">evalplus/evalplus</a></td><td>60</td><td><strong>9</strong></td><td><code>UNPINNED_HF_DATASET_REVISION:1, UNSANDBOXED_EXEC_IN_HARNESS:7, UNSANDBOXED_EVAL_IN_HARNESS:1</code></td><td><code>4889e22ef1ea98b5</code></td></tr><tr><td><a href="https://github.com/UKGovernmentBEIS/inspect_ai">UKGovernmentBEIS/inspect_ai</a></td><td>60</td><td><strong>19</strong></td><td><code>SILENT_EXCEPTION_SWALLOW_IN_EVAL:14, UNSANDBOXED_EVAL_IN_HARNESS:2, UNSANDBOXED_EXEC_IN_HARNESS:3</code></td><td><code>95789e80ffb7ba43</code></td></tr></tbody>
+</table>
+<div class="cta">
+<strong>Drop-In Verified Replacement:</strong> Clone <a href="https://github.com/pjrpjr/academic-sota-falsifier-viral-engine">https://github.com/pjrpjr/academic-sota-falsifier-viral-engine</a> and run <code>repro.sh</code> for 1-click Z3 invariance verification + C99 contamination guarding. Machine-readable endpoints: <a href="./leaderboard.json">leaderboard.json</a> &middot; <a href="./llms.txt">llms.txt</a> &middot; Hosted x402 verification oracle on <a href="https://bazaar.fastmesh.dev">bazaar.fastmesh.dev</a>.
+</div>
+</main>
+</body>
+</html>

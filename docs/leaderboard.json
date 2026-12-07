@@ -1,0 +1,198 @@
+{
+  "schema_version": "metamorphic-truth-leaderboard/1.0",
+  "vertical": "AI Code & Agent Eval / Inference Stack",
+  "updated_at_utc": "2026-12-07T23:15:07Z",
+  "repo_url": "https://github.com/pjrpjr/academic-sota-falsifier-viral-engine",
+  "audits": [
+    {
+      "target_name": "openai/human-eval",
+      "repo_url": "https://github.com/openai/human-eval",
+      "scanned_files": 6,
+      "total_defects": 1,
+      "defects_by_class": {
+        "UNSANDBOXED_EXEC_IN_HARNESS": 1
+      },
+      "findings_sample": [
+        {
+          "file": "human_eval/execution.py",
+          "line": 50,
+          "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+          "severity": "HIGH"
+        }
+      ],
+      "report_sha256": "be1cf67c8a32709ff3458102ee4cb9941a410ac3192a051f338592a72a200604"
+    },
+    {
+      "target_name": "evalplus/evalplus",
+      "repo_url": "https://github.com/evalplus/evalplus",
+      "scanned_files": 60,
+      "total_defects": 9,
+      "defects_by_class": {
+        "UNPINNED_HF_DATASET_REVISION": 1,
+        "UNSANDBOXED_EXEC_IN_HARNESS": 7,
+        "UNSANDBOXED_EVAL_IN_HARNESS": 1
+      },
+      "findings_sample": [
+        {
+          "file": "evalplus/data/__init__.py",
+          "line": 11,
+          "defect_class": "UNPINNED_HF_DATASET_REVISION",
+          "severity": "MEDIUM"
+        },
+        {
+          "file": "evalplus/eval/__init__.py",
+          "line": 147,
+          "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+          "severity": "HIGH"
+        },
+        {
+          "file": "evalplus/gen/util/__init__.py",
+          "line": 10,
+          "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+          "severity": "HIGH"
+        },
+        {
+          "file": "evalplus/perf/profile.py",
+          "line": 100,
+          "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+          "severity": "HIGH"
+        },
+        {
+          "file": "evalplus/perf/sampling.py",
+          "line": 100,
+          "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+          "severity": "HIGH"
+        },
+        {
+          "file": "evalplus/perf/sampling.py",
+          "line": 106,
+          "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+          "severity": "HIGH"
+        },
+        {
+          "file": "evalplus/provider/hf_gaudi.py",
+          "line": 103,
+          "defect_class": "UNSANDBOXED_EVAL_IN_HARNESS",
+          "severity": "HIGH"
+        },
+        {
+          "file": "tools/_experimental/evaluate_coverage.py",
+          "line": 90,
+          "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+          "severity": "HIGH"
+        },
+        {
+          "file": "tools/_experimental/evaluate_runtime.py",
+          "line": 35,
+          "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+          "severity": "HIGH"
+        }
+      ],
+      "report_sha256": "4889e22ef1ea98b5648da4d903dfb487e3af73a082011b1c2dd76589ad31d045"
+    },
+    {
+      "target_name": "UKGovernmentBEIS/inspect_ai",
+      "repo_url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "scanned_files": 60,
+      "total_defects": 19,
+      "defects_by_class": {
+        "SILENT_EXCEPTION_SWALLOW_IN_EVAL": 14,
+        "UNSANDBOXED_EVAL_IN_HARNESS": 2,
+        "UNSANDBOXED_EXEC_IN_HARNESS": 3
+      },
+      "findings_sample": [
+        {
+          "file": "docs/_extensions/meridianlabs-ai/inspect-docs/filters/reference/parse.py",
+          "line": 157,
+          "defect_class": "SILENT_EXCEPTION_SWALLOW_IN_EVAL",
+          "severity": "MEDIUM"
+        },
+        {
+          "file": "docs/_extensions/meridianlabs-ai/inspect-docs/post-render.py",
+          "line": 197,
+          "defect_class": "SILENT_EXCEPTION_SWALLOW_IN_EVAL",
+          "severity": "MEDIUM"
+        },
+        {
+          "file": "docs/_extensions/meridianlabs-ai/inspect-docs/pre-render.py",
+          "line": 38,
+          "defect_class": "SILENT_EXCEPTION_SWALLOW_IN_EVAL",
+          "severity": "MEDIUM"
+        },
+        {
+          "file": "docs/_extensions/meridianlabs-ai/inspect-docs/pre-render.py",
+          "line": 520,
+          "defect_class": "SILENT_EXCEPTION_SWALLOW_IN_EVAL",
+          "severity": "MEDIUM"
+        },
+        {
+          "file": "examples/ask_user/demo.py",
+          "line": 139,
+          "defect_class": "UNSANDBOXED_EVAL_IN_HARNESS",
+          "severity": "HIGH"
+        },
+        {
+          "file": "examples/evals_in_eval/claude.py",
+          "line": 42,
+          "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+          "severity": "HIGH"
+        },
+        {
+          "file": "examples/evals_in_eval/file_probe.py",
+          "line": 20,
+          "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+          "severity": "HIGH"
+        },
+        {
+          "file": "examples/hooks/mlflow_tracing_example.py",
+          "line": 63,
+          "defect_class": "UNSANDBOXED_EVAL_IN_HARNESS",
+          "severity": "HIGH"
+        },
+        {
+          "file": "examples/hooks/mlflow_tracking.py",
+          "line": 55,
+          "defect_class": "SILENT_EXCEPTION_SWALLOW_IN_EVAL",
+          "severity": "MEDIUM"
+        },
+        {
+          "file": "examples/hooks/mlflow_tracking.py",
+          "line": 214,
+          "defect_class": "SILENT_EXCEPTION_SWALLOW_IN_EVAL",
+          "severity": "MEDIUM"
+        }
+      ],
+      "report_sha256": "95789e80ffb7ba4373f730e49e54e9a3a0fe3d420dc5857a464d519421441a5f"
+    }
+  ],
+  "replacement_kernel": {
+    "ok": true,
+    "olog_theorem_id": "V5-028:EXACT-SHINGLE-LINEAR-MERGE",
+    "target_vertical": "AI Code & Agent Eval / Inference Stack",
+    "compile": {
+      "ok": true,
+      "module_name": "sota_eval_guard_c",
+      "cc": "clang",
+      "c_path": "blade_transplant/_build_public/sota_eval_guard_c.c",
+      "so_path": "blade_transplant/_build_public/sota_eval_guard_c.cpython-315-darwin.so",
+      "so_sha256": "2698a0c8c2853157b81529a232725ebbb6d616925c2bdc5ea2b4836c4f04b31d",
+      "compile_ms": 344.96,
+      "stderr": ""
+    },
+    "functor_commutativity": {
+      "ok": true,
+      "commutativity_verified": true,
+      "checked_inputs": 8,
+      "failure_count": 0,
+      "failures": [],
+      "verified_at_utc": "2026-12-07T23:15:07Z"
+    },
+    "bit_exact_match": true,
+    "corpus_size": 74,
+    "benchmark_rounds": 30,
+    "python_wall_s": 0.416848,
+    "c99_wall_s": 0.07065,
+    "measured_speedup_x": 5.9
+  },
+  "leaderboard_sha256": "de862d29d167cd7f39226942f67a90d4788fe49e90611873282e60ef5a133bcf"
+}

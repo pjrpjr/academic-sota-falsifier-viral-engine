@@ -1,0 +1,18 @@
+# Strictly isolate private alpha kernels, non-public FCA / short dossiers & raw sweeps from public git
+private_alpha_vault/
+sealed_dossiers/
+state/
+AMBITION_CONTRACT.json
+*.env
+*.key
+*.pem
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.o
+*.dylib
+.DS_Store
+.pytest_cache/
+blade_transplant/_build_public/
+

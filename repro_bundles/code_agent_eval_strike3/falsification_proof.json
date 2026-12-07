@@ -1,0 +1,243 @@
+{
+  "schema_version": "metamorphic-falsification-bundle/1.0",
+  "campaign_id": "strike3_code_agent_eval_vertical",
+  "target_repo_url": "https://github.com/pjrpjr/academic-sota-falsifier-viral-engine",
+  "generated_at_utc": "2026-12-07T23:15:03Z",
+  "z3_proofs": [
+    {
+      "ok": true,
+      "transform": "affine_unit_rescale_and_shift",
+      "z3_symbolic_vars": [
+        "x_orig:Real",
+        "y_orig:Real"
+      ],
+      "params": {
+        "a": 7,
+        "b": 13,
+        "scale_k": 3,
+        "shift_m": 5
+      },
+      "z3_check_status": "unsat",
+      "invariance_formally_proved": true,
+      "proof_digest": "3b23c5e2b5a0ec8668cd784b811d3ee3c3018f4c162c33485c4eb963d1886a08"
+    },
+    {
+      "ok": true,
+      "transform": "bitvec_xor_adder_equivalence",
+      "bit_width": 32,
+      "z3_symbolic_vars": [
+        "u_arg:BitVec(32)",
+        "v_arg:BitVec(32)"
+      ],
+      "adder_check": "unsat",
+      "xor_cancel_check": "unsat",
+      "invariance_formally_proved": true,
+      "proof_digest": "a76c9392f52d1bc31b6140c80be77be718c58c55d04ccb30e9c3fd2c700c5727"
+    },
+    {
+      "ok": true,
+      "transform": "isomorphic_graph_relabeling",
+      "z3_symbolic_vars": [
+        "node_idx:Int",
+        "pi_map:Int->Int",
+        "pi_inv:Int->Int"
+      ],
+      "node_count": 4,
+      "edge_count": 4,
+      "relabeled_edges": [
+        [
+          10,
+          20
+        ],
+        [
+          20,
+          30
+        ],
+        [
+          30,
+          40
+        ],
+        [
+          10,
+          40
+        ]
+      ],
+      "z3_check_status": "unsat",
+      "invariance_formally_proved": true,
+      "proof_digest": "2decb3c817b33bafedec2c783fdff897189d9c156b967894c79de5cc1bb45c5a"
+    }
+  ],
+  "mcnemar": {
+    "ok": true,
+    "b_collapse": 24,
+    "c_improve": 0,
+    "discordant_n": 24,
+    "p_value": 1.1920928955078125e-07,
+    "statistically_falsified_p_lt_1e4": true
+  },
+  "audit_report": {
+    "targets_audited": [
+      {
+        "target_name": "openai/human-eval",
+        "repo_url": "https://github.com/openai/human-eval",
+        "scanned_files": 6,
+        "total_defects": 1,
+        "defects_by_class": {
+          "UNSANDBOXED_EXEC_IN_HARNESS": 1
+        },
+        "findings_sample": [
+          {
+            "file": "human_eval/execution.py",
+            "line": 50,
+            "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+            "severity": "HIGH"
+          }
+        ],
+        "report_sha256": "be1cf67c8a32709ff3458102ee4cb9941a410ac3192a051f338592a72a200604"
+      },
+      {
+        "target_name": "evalplus/evalplus",
+        "repo_url": "https://github.com/evalplus/evalplus",
+        "scanned_files": 60,
+        "total_defects": 9,
+        "defects_by_class": {
+          "UNPINNED_HF_DATASET_REVISION": 1,
+          "UNSANDBOXED_EXEC_IN_HARNESS": 7,
+          "UNSANDBOXED_EVAL_IN_HARNESS": 1
+        },
+        "findings_sample": [
+          {
+            "file": "evalplus/data/__init__.py",
+            "line": 11,
+            "defect_class": "UNPINNED_HF_DATASET_REVISION",
+            "severity": "MEDIUM"
+          },
+          {
+            "file": "evalplus/eval/__init__.py",
+            "line": 147,
+            "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+            "severity": "HIGH"
+          },
+          {
+            "file": "evalplus/gen/util/__init__.py",
+            "line": 10,
+            "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+            "severity": "HIGH"
+          },
+          {
+            "file": "evalplus/perf/profile.py",
+            "line": 100,
+            "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+            "severity": "HIGH"
+          },
+          {
+            "file": "evalplus/perf/sampling.py",
+            "line": 100,
+            "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+            "severity": "HIGH"
+          },
+          {
+            "file": "evalplus/perf/sampling.py",
+            "line": 106,
+            "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+            "severity": "HIGH"
+          },
+          {
+            "file": "evalplus/provider/hf_gaudi.py",
+            "line": 103,
+            "defect_class": "UNSANDBOXED_EVAL_IN_HARNESS",
+            "severity": "HIGH"
+          },
+          {
+            "file": "tools/_experimental/evaluate_coverage.py",
+            "line": 90,
+            "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+            "severity": "HIGH"
+          },
+          {
+            "file": "tools/_experimental/evaluate_runtime.py",
+            "line": 35,
+            "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+            "severity": "HIGH"
+          }
+        ],
+        "report_sha256": "4889e22ef1ea98b5648da4d903dfb487e3af73a082011b1c2dd76589ad31d045"
+      },
+      {
+        "target_name": "UKGovernmentBEIS/inspect_ai",
+        "repo_url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+        "scanned_files": 60,
+        "total_defects": 19,
+        "defects_by_class": {
+          "SILENT_EXCEPTION_SWALLOW_IN_EVAL": 14,
+          "UNSANDBOXED_EVAL_IN_HARNESS": 2,
+          "UNSANDBOXED_EXEC_IN_HARNESS": 3
+        },
+        "findings_sample": [
+          {
+            "file": "docs/_extensions/meridianlabs-ai/inspect-docs/filters/reference/parse.py",
+            "line": 157,
+            "defect_class": "SILENT_EXCEPTION_SWALLOW_IN_EVAL",
+            "severity": "MEDIUM"
+          },
+          {
+            "file": "docs/_extensions/meridianlabs-ai/inspect-docs/post-render.py",
+            "line": 197,
+            "defect_class": "SILENT_EXCEPTION_SWALLOW_IN_EVAL",
+            "severity": "MEDIUM"
+          },
+          {
+            "file": "docs/_extensions/meridianlabs-ai/inspect-docs/pre-render.py",
+            "line": 38,
+            "defect_class": "SILENT_EXCEPTION_SWALLOW_IN_EVAL",
+            "severity": "MEDIUM"
+          },
+          {
+            "file": "docs/_extensions/meridianlabs-ai/inspect-docs/pre-render.py",
+            "line": 520,
+            "defect_class": "SILENT_EXCEPTION_SWALLOW_IN_EVAL",
+            "severity": "MEDIUM"
+          },
+          {
+            "file": "examples/ask_user/demo.py",
+            "line": 139,
+            "defect_class": "UNSANDBOXED_EVAL_IN_HARNESS",
+            "severity": "HIGH"
+          },
+          {
+            "file": "examples/evals_in_eval/claude.py",
+            "line": 42,
+            "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+            "severity": "HIGH"
+          },
+          {
+            "file": "examples/evals_in_eval/file_probe.py",
+            "line": 20,
+            "defect_class": "UNSANDBOXED_EXEC_IN_HARNESS",
+            "severity": "HIGH"
+          },
+          {
+            "file": "examples/hooks/mlflow_tracing_example.py",
+            "line": 63,
+            "defect_class": "UNSANDBOXED_EVAL_IN_HARNESS",
+            "severity": "HIGH"
+          },
+          {
+            "file": "examples/hooks/mlflow_tracking.py",
+            "line": 55,
+            "defect_class": "SILENT_EXCEPTION_SWALLOW_IN_EVAL",
+            "severity": "MEDIUM"
+          },
+          {
+            "file": "examples/hooks/mlflow_tracking.py",
+            "line": 214,
+            "defect_class": "SILENT_EXCEPTION_SWALLOW_IN_EVAL",
+            "severity": "MEDIUM"
+          }
+        ],
+        "report_sha256": "95789e80ffb7ba4373f730e49e54e9a3a0fe3d420dc5857a464d519421441a5f"
+      }
+    ]
+  },
+  "bundle_sha256": "5d13b5c7e2479ffc418ddda7d054369b9847aca9fa65879a760774c90cf97310"
+}

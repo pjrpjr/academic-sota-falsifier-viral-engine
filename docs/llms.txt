@@ -1,0 +1,7 @@
+# Metamorphic Z3 Eval Integrity Leaderboard (AI Code & Agent Eval / Inference Stack)
+
+> Deterministic symbolic Z3 semantic-invariance audits + compiled C99 contamination guard (`5.9x` speedup, bit-exact).
+
+- Repository: https://github.com/pjrpjr/academic-sota-falsifier-viral-engine
+- Machine-Readable Telemetry: ./leaderboard.json
+- Hosted Verifier API (x402 / MCP): https://bazaar.fastmesh.dev/mcp/
