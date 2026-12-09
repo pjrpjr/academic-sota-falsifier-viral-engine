@@ -15,11 +15,16 @@ Deterministic, zero-GPU scientific & AI benchmark integrity verification suite c
    - Ingests live SEC EDGAR, ClinicalTrials.gov v2, CoinGecko, Polymarket Gamma, NIH RePORTER v2, NSF Awards, and `export.arxiv.org` (`submittedDate` descending).
    - Seals commitments with live RFC-3161 timestamps (DigiCert / Sectigo / FreeTSA) and enforces strict isolation (`assert lane != "FCA_QUI_TAM"`) against accidental public disclosure.
 
-## Quick Verification
+## Quick Verification & Zero-Dependency MCP Server
 
 ```bash
-# Run unit & metamorphic verification suite (0 ResourceWarnings)
-python3 -W error::ResourceWarning -m unittest tests/test_four_blades.py -v
+# Run unit, metamorphic & stdio MCP verification suite (0 ResourceWarnings)
+python3 -W error::ResourceWarning -m unittest discover -s tests -v
+
+# Run zero-dependency stdio MCP server directly (5 deterministic tools:
+# verify_grim_grimmer, verify_hbm_roofline, verify_mcnemar_exact,
+# scan_python_eval_ast, audit_paper_text_stats)
+uvx --from git+https://github.com/pjrpjr/academic-sota-falsifier-viral-engine epistemic-verify-mcp
 
 # Reproduce Z3 invariance proofs inside the published bundle
 cd repro_bundles/code_agent_eval_strike3 && ./repro.sh
