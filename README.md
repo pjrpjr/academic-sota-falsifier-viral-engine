@@ -25,7 +25,17 @@ python3 -W error::ResourceWarning -m unittest tests/test_four_blades.py -v
 cd repro_bundles/code_agent_eval_strike3 && ./repro.sh
 ```
 
-## Live Truth Leaderboard & Hosted Verification
+## Live Interactive Pre-Check Lab & Verified Upstream Fixes
 
-- **Static Truth Leaderboard (`<50 KB`, zero CDN)**: `docs/index.html` & `docs/leaderboard.json` & `docs/llms.txt`
+- **Free 10-Second Browser Pre-Check Lab (GRIM/GRIMMER + GPU HBM Roofline + Eval Proofs)**: [https://pjrpjr.github.io/epistemic-clearing-desk/#precheck](https://pjrpjr.github.io/epistemic-clearing-desk/#precheck)
+- **Static Truth Leaderboard (`<50 KB`, zero CDN)**: [https://pjrpjr.github.io/academic-sota-falsifier-viral-engine/](https://pjrpjr.github.io/academic-sota-falsifier-viral-engine/) (`docs/index.html`, `docs/leaderboard.json`, `docs/llms.txt`)
+- **Live Upstream Eval-Harness Bug Fixes Caught by This Engine**:
+  - [`EleutherAI/lm-evaluation-harness#4797`](https://github.com/EleutherAI/lm-evaluation-harness/pull/4797) — false-positive delimiter stripping (`1/23 == 12/3`) & unreachable `\fbox` in `math_grader.py`
+  - [`SWE-bench/SWE-bench#737`](https://github.com/SWE-bench/SWE-bench/pull/737) — Z3-proven UNSAT Mocha branch overwriting `FAILED` with `PASSED` + unreachable RSpec `SKIPPED`
+  - [`vibrantlabsai/ragas#3218`](https://github.com/vibrantlabsai/ragas/pull/3218) — `AnswerAccuracy` parser, NaN-asymmetric `average_scores`, and `DataCompyScore` `ZeroDivisionError`
+  - [`braintrustdata/autoevals#308`](https://github.com/braintrustdata/autoevals/pull/308) — Python & TypeScript `ZeroDivisionError`/`NaN` parity in `Faithfulness`, `ContextRelevancy`, and `JSONDiff`
+  - [`langchain-ai/openevals#356`](https://github.com/langchain-ai/openevals/pull/356) — `mypy` evaluator silently returning `True` on CLI errors, stderr failures, and Windows paths
+  - [`withmartian/code-review-benchmark#83`](https://github.com/withmartian/code-review-benchmark/pull/83) — `_HIDDEN_TOOLS` desync causing `1.612x` recall inflation across all 3 LLM judges
+  - [`evalplus/evalplus#350`](https://github.com/evalplus/evalplus/pull/350) + [`confident-ai/deepeval#4016`](https://github.com/confident-ai/deepeval/issues/4016) & [`traceloop/openllmetry#4815`](https://github.com/traceloop/openllmetry/issues/4815)
+- **Self-Serve Express Audits (Creem LIVE & Base USDC)**: [`$49` SOTA/Paper Express Check (`<4h`)](https://www.creem.io/product/prod_3USAwQ06dTA7znGgLnb6Gm) · [`$79` Smart-Contract/ZK Invariant Scan (`<6h`)](https://www.creem.io/product/prod_5lugU5vgqYBELwXS04Cfa9) · [`$199` 24h Full Eval Repo Audit + Clean Fix PR](https://www.creem.io/product/prod_49QXH261tMQS0owc2GgB4d) — see [Epistemic Liquidation Clearing Desk](https://pjrpjr.github.io/epistemic-clearing-desk/).
 - **Hosted Verification Byproduct (MCP / x402)**: `https://bazaar.fastmesh.dev` (`blood_ev_metamorphic_verifier_v1`)
