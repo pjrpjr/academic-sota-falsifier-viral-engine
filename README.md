@@ -1,5 +1,7 @@
 # Metamorphic SOTA Falsifier & C99 Eval Guard (`academic-sota-falsifier-viral-engine`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pjrpjr-academic-sota-falsifier-viral-engine-3416d22c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pjrpjr-academic-sota-falsifier-viral-engine-3416d22c)
+
 Deterministic, zero-GPU scientific & AI benchmark integrity verification suite combining:
 
 1. **Symbolic Z3 Metamorphic Invariance Proofs (`blade_guillotine/metamorphic_z3_twins.py`)**
